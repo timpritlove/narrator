@@ -74,6 +74,10 @@ defmodule Narrator.Accounts.User do
   actions do
     defaults [:read]
 
+    update :update do
+      accept [:nickname, :is_admin]
+    end
+
     read :get_by_subject do
       description "Get a user by the subject claim in a JWT"
       argument :subject, :string, allow_nil?: false
@@ -268,6 +272,11 @@ defmodule Narrator.Accounts.User do
 
     attribute :nickname, :string do
       public? true
+    end
+
+    attribute :is_admin, :boolean do
+      default false
+      allow_nil? false
     end
 
     attribute :confirmed_at, :utc_datetime_usec
