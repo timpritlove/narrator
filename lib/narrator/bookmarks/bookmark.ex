@@ -32,6 +32,10 @@ defmodule Narrator.Bookmarks.Bookmark do
       accept [:url, :title, :description]
       change relate_actor(:user)
     end
+
+    update :update do
+      accept [:url, :title, :description, :user_id]
+    end
   end
 
   policies do
@@ -69,6 +73,7 @@ defmodule Narrator.Bookmarks.Bookmark do
   relationships do
     belongs_to :user, Narrator.Accounts.User do
       allow_nil? false
+      public? true
     end
   end
 end
