@@ -680,7 +680,7 @@
   },
   "openapi": "3.0.0",
   "paths": {
-    "/": {
+    "/api/json": {
       "get": {
         "callbacks": {},
         "deprecated": false,
@@ -956,7 +956,7 @@
         ]
       }
     },
-    "/sign_in": {
+    "/api/json/sign_in": {
       "post": {
         "callbacks": {},
         "deprecated": false,
@@ -1083,7 +1083,7 @@
         ]
       }
     },
-    "/{id}": {
+    "/api/json/{id}": {
       "get": {
         "callbacks": {},
         "deprecated": false,
