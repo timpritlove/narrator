@@ -1,4 +1,6 @@
 import Config
+config :narrator, token_signing_secret: "lHCjeS+80FYBzAfwia+8PdmIOk23RRVY"
+config :bcrypt_elixir, log_rounds: 1
 config :ash, policies: [show_policy_breakdowns?: true], disable_async?: true
 
 # Configure your database

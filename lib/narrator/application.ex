@@ -15,7 +15,8 @@ defmodule Narrator.Application do
       # Start a worker by calling: Narrator.Worker.start_link(arg)
       # {Narrator.Worker, arg},
       # Start to serve requests, typically the last entry
-      NarratorWeb.Endpoint
+      NarratorWeb.Endpoint,
+      {AshAuthentication.Supervisor, [otp_app: :narrator]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
