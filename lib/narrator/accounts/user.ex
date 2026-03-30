@@ -75,7 +75,7 @@ defmodule Narrator.Accounts.User do
     defaults [:read]
 
     update :update do
-      accept [:nickname, :is_admin]
+      accept [:nickname, :is_admin, :confirmed_at]
     end
 
     read :get_by_subject do
@@ -252,6 +252,10 @@ defmodule Narrator.Accounts.User do
       authorize_if always()
     end
 
+    bypass action([:sign_in_with_password, :sign_in_with_token, :register_with_password]) do
+      authorize_if always()
+    end
+
     policy always() do
       authorize_if actor_present()
     end
@@ -279,7 +283,9 @@ defmodule Narrator.Accounts.User do
       allow_nil? false
     end
 
-    attribute :confirmed_at, :utc_datetime_usec
+    attribute :confirmed_at, :utc_datetime_usec do
+      public? true
+    end
   end
 
   identities do
